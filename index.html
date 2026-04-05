@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tec-LA - Reparación profesional de celulares en Bogotá con garantía real">
+    <meta name="keywords" content="reparación celulares, bogotá, pantalla, batería, servicio técnico">
+    <meta name="theme-color" content="#0a1f44">
+    
+    <title>Tec-LA | Reparación Profesional de Celulares en Bogotá</title>
+    
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="navbar-content">
+                    <div class="logo">
+                        <span class="logo-text">Tec-LA</span>
+                    </div>
+                    
+                    <ul class="nav-menu">
+                        <li><a href="#home" class="nav-link">Inicio</a></li>
+                        <li><a href="#cotizador" class="nav-link">Cotizador</a></li>
+                        <li><a href="#citas" class="nav-link">Agendar</a></li>
+                        <li><a href="#garantia" class="nav-link">Garantía</a></li>
+                        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                    </ul>
+
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO / HOME SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Tec-LA</h1>
+            <p class="hero-subtitle">Reparación profesional con garantía real en Bogotá</p>
+            <p class="hero-description">Expertos en reparación de celulares con piezas originales y garantía verificada</p>
+            
+            <div class="hero-buttons">
+                <a href="#cotizador" class="btn btn-primary">Cotizar ahora</a>
+                <a href="#contacto" class="btn btn-secondary">Contactar</a>
+            </div>
+
+            <div class="hero-benefits">
+                <div class="benefit-item">
+                    <div class="benefit-icon">⚡</div>
+                    <span>Reparaciones rápidas</span>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">💰</div>
+                    <span>Precios claros</span>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✅</div>
+                    <span>Garantía real</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COTIZADOR SECTION -->
+    <section id="cotizador" class="cotizador">
+        <div class="container">
+            <div class="section-header">
+                <h2>Cotizador de Reparaciones</h2>
+                <p>Consulta el precio de tu reparación al instante</p>
+            </div>
+
+            <div class="cotizador-card">
+                <form id="cotizadorForm" class="cotizador-form">
+                    <!-- Marca -->
+                    <div class="form-group">
+                        <label for="marcaSelect">Marca del dispositivo *</label>
+                        <select id="marcaSelect" name="marca" required>
+                            <option value="">Selecciona una marca</option>
+                        </select>
+                        <div class="loading-state" id="marcaLoading" style="display: none;">
+                            <span class="spinner"></span> Cargando marcas...
+                        </div>
+                    </div>
+
+                    <!-- Modelo -->
+                    <div class="form-group">
+                        <label for="modeloSelect">Modelo *</label>
+                        <select id="modeloSelect" name="modelo" required disabled>
+                            <option value="">Selecciona un modelo</option>
+                        </select>
+                        <div class="loading-state" id="modeloLoading" style="display: none;">
+                            <span class="spinner"></span> Cargando modelos...
+                        </div>
+                    </div>
+
+                    <!-- Tipo de Servicio -->
+                    <div class="form-group">
+                        <label for="servicioSelect">Tipo de servicio *</label>
+                        <select id="servicioSelect" name="servicio" required>
+                            <option value="">Selecciona un servicio</option>
+                            <option value="cambio_pantalla">Cambio de pantalla</option>
+                            <option value="cambio_bateria">Cambio de batería</option>
+                            <option value="cambio_camara">Cambio de cámara</option>
+                            <option value="reparacion_software">Reparación de software</option>
+                            <option value="cambio_puerto">Cambio de puerto de carga</option>
+                        </select>
+                    </div>
+
+                    <!-- Calidad de Pieza -->
+                    <div class="form-group">
+                        <label for="calidadSelect">Calidad de pieza *</label>
+                        <select id="calidadSelect" name="calidad" required>
+                            <option value="">Selecciona calidad</option>
+                            <option value="generica">Genérica (sin garantía)</option>
+                            <option value="oem">OEM - Compatible (sin garantía)</option>
+                            <option value="original">Original (90 días garantía)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Consultar precio</button>
+                </form>
+
+                <!-- Resultado de cotización -->
+                <div id="resultadoCotizacion" class="resultado-cotizacion" style="display: none;">
+                    <div class="resultado-header">
+                        <h3>Tu cotización</h3>
+                        <button class="btn-close" id="closeResultado">&times;</button>
+                    </div>
+                    
+                    <div class="resultado-details">
+                        <p class="resultado-item">
+                            <span>Dispositivo:</span>
+                            <strong id="resultModelo"></strong>
+                        </p>
+                        <p class="resultado-item">
+                            <span>Servicio:</span>
+                            <strong id="resultServicio"></strong>
+                        </p>
+                        <p class="resultado-item">
+                            <span>Calidad:</span>
+                            <strong id="resultCalidad"></strong>
+                        </p>
+                    </div>
+
+                    <div class="resultado-precio">
+                        <span>Precio:</span>
+                        <h2 id="resultPrecio">$0</h2>
+                    </div>
+
+                    <div class="resultado-garantia" id="garantiaInfo"></div>
+
+                    <div class="resultado-actions">
+                        <button id="whatsappBtn" class="btn btn-primary btn-block">
+                            📱 Contactar por WhatsApp
+                        </button>
+                        <button id="agendarBtn" class="btn btn-secondary btn-block">
+                            📅 Agendar cita
+                        </button>
+                    </div>
+
+                    <div class="resultado-footer">
+                        <p>💡 Precios válidos por 7 días</p>
+                    </div>
+                </div>
+
+                <!-- Estado de carga y errores -->
+                <div id="loadingState" class="loading-state" style="display: none;">
+                    <span class="spinner"></span>
+                    <p>Consultando precio...</p>
+                </div>
+
+                <div id="errorState" class="error-message" style="display: none;">
+                    <p id="errorText"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SISTEMA DE CITAS -->
+    <section id="citas" class="citas">
+        <div class="container">
+            <div class="section-header">
+                <h2>Agendar Cita</h2>
+                <p>Reserva tu espacio para reparación</p>
+            </div>
+
+            <div class="citas-card">
+                <form id="citasForm" class="citas-form">
+                    <div class="form-group">
+                        <label for="nombreInput">Nombre completo *</label>
+                        <input 
+                            type="text" 
+                            id="nombreInput" 
+                            name="nombre" 
+                            placeholder="Tu nombre"
+                            required
+                            minlength="3"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefonoInput">Teléfono *</label>
+                        <input 
+                            type="tel" 
+                            id="telefonoInput" 
+                            name="telefono" 
+                            placeholder="3001234567"
+                            required
+                            pattern="[0-9]{10}"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailInput">Correo electrónico</label>
+                        <input 
+                            type="email" 
+                            id="emailInput" 
+                            name="email" 
+                            placeholder="tu@email.com"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fechaInput">Fecha de cita *</label>
+                        <input 
+                            type="date" 
+                            id="fechaInput" 
+                            name="fecha" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="servicioDescripcion">Descripción del servicio *</label>
+                        <textarea 
+                            id="servicioDescripcion" 
+                            name="descripcion" 
+                            placeholder="Cuéntanos qué necesitas reparar"
+                            required
+                            rows="4"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-checkbox">
+                        <input 
+                            type="checkbox" 
+                            id="aceptoTerminos" 
+                            name="terminos" 
+                            required
+                        >
+                        <label for="aceptoTerminos">
+                            Acepto los términos de garantía y política de privacidad
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Agendar cita</button>
+                </form>
+
+                <div id="citaSuccess" class="success-message" style="display: none;">
+                    <h3>✅ Cita agendada exitosamente</h3>
+                    <p>Nos pondremos en contacto pronto para confirmar tu cita.</p>
+                    <button class="btn btn-secondary" onclick="document.getElementById('citasForm').reset(); document.getElementById('citaSuccess').style.display='none';">
+                        Agendar otra cita
+                    </button>
+                </div>
+
+                <div id="citaError" class="error-message" style="display: none;">
+                    <p id="citaErrorText"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GARANTÍA SECTION -->
+    <section id="garantia" class="garantia">
+        <div class="container">
+            <div class="section-header">
+                <h2>Política de Garantía</h2>
+                <p>Conoce los términos de garantía de nuestras reparaciones</p>
+            </div>
+
+            <div class="garantia-grid">
+                <div class="garantia-card">
+                    <div class="garantia-icon">✅</div>
+                    <h3>Piezas Originales</h3>
+                    <p><strong>90 días de garantía</strong></p>
+                    <p class="garantia-details">
+                        Todas las piezas originales tienen cobertura de garantía contra defectos de fábrica durante 90 días después de la reparación.
+                    </p>
+                </div>
+
+                <div class="garantia-card">
+                    <div class="garantia-icon">⚠️</div>
+                    <h3>Piezas OEM</h3>
+                    <p><strong>Sin garantía</strong></p>
+                    <p class="garantia-details">
+                        Las piezas OEM (compatibles) no incluyen garantía. Son una opción económica para dispositivos antiguos.
+                    </p>
+                </div>
+
+                <div class="garantia-card">
+                    <div class="garantia-icon">💰</div>
+                    <h3>Piezas Genéricas</h3>
+                    <p><strong>Sin garantía</strong></p>
+                    <p class="garantia-details">
+                        Las piezas genéricas ofrecen la mejor relación precio-valor. No incluyen garantía pero son de buena calidad.
+                    </p>
+                </div>
+
+                <div class="garantia-card">
+                    <div class="garantia-icon">🔧</div>
+                    <h3>Reparaciones Software</h3>
+                    <p><strong>Sin garantía</strong></p>
+                    <p class="garantia-details">
+                        Los servicios de software (actualizaciones, eliminación de bloqueos) no incluyen garantía de permanencia.
+                    </p>
+                </div>
+            </div>
+
+            <div class="garantia-info">
+                <h3>Términos importantes</h3>
+                <ul>
+                    <li><strong>Recolección:</strong> El cliente tiene 20 días para recoger el equipo después de ser notificado de que está listo.</li>
+                    <li><strong>Cobro por almacenamiento:</strong> Después de 20 días, se cobra almacenaje de $10.000 por mes.</li>
+                    <li><strong>Cobertura de garantía:</strong> Solo cubre defectos de fábrica de la pieza, no por uso indebido o accidentes.</li>
+                    <li><strong>Procedimiento:</strong> Para reclamar garantía, contacta con nosotros presentando comprobante de reparación.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO SECTION -->
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contacto</h2>
+                <p>Visítanos o ponte en contacto</p>
+            </div>
+
+            <div class="contacto-grid">
+                <div class="contacto-card">
+                    <div class="contacto-icon">📍</div>
+                    <h3>Ubicación</h3>
+                    <p>Calle 13 #13-16</p>
+                    <p>Bogotá, Colombia</p>
+                    <a href="https://maps.google.com/?q=calle+13+13-16+bogota" target="_blank" class="btn btn-secondary btn-small">
+                        Ver en Google Maps
+                    </a>
+                </div>
+
+                <div class="contacto-card">
+                    <div class="contacto-icon">📱</div>
+                    <h3>WhatsApp</h3>
+                    <p>Disponible 24/7</p>
+                    <p class="contacto-number">+57 322 449 4595</p>
+                    <a href="https://wa.me/573224494595?text=Hola%20Tec-LA,%20tengo%20una%20consulta" target="_blank" class="btn btn-primary btn-small">
+                        Escribir WhatsApp
+                    </a>
+                </div>
+
+                <div class="contacto-card">
+                    <div class="contacto-icon">⏰</div>
+                    <h3>Horarios</h3>
+                    <p>Lunes a sábado: 9:00 AM - 7:00 PM</p>
+                    <p>Domingo: 10:00 AM - 5:00 PM</p>
+                    <p class="contacto-note">Soporte WhatsApp: Disponible siempre</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 Tec-LA. Reparación profesional de celulares en Bogotá.</p>
+                <p class="footer-legal">Todos los derechos reservados | <a href="#privacidad">Política de privacidad</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/573224494595?text=Hola%20Tec-LA,%20tengo%20una%20consulta" target="_blank" class="whatsapp-floating">
+        <span>💬</span>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-config.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
