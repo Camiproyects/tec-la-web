@@ -1,0 +1,19 @@
+{
+  "name": "tec-la-web",
+  "version": "1.0.0",
+  "description": "Aplicación web profesional para Tec-LA",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "author": "Camilo",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.38.0"
+  }
+}
